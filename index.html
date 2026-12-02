@@ -146,7 +146,7 @@ input,textarea,select{font-size:16px}
 <div class="layout">
 <div class="header">
 <div class="topbar-logo"><div class="logo-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M6 2h8l4 4v16H6z" fill="#fff"/><path d="M14 2v4h4" fill="#0f766e"/><path d="M9 9h6M9 13h6M9 17h4" stroke="#0f766e" stroke-width="1.6" stroke-linecap="round"/><path d="M15 15l5 5-2 2-5-5z" fill="#f59e0b" stroke="#92400e" stroke-width=".6"/></svg></div><div><div>CV <span>PRO</span></div><div class="logo-gabon">GABON</div></div></div>
-<div class="nav"><button class="active" onclick="showPage('accueil',this)">Accueil</button><button onclick="showPage('generateur',this)">Créer mon CV</button><button onclick="showPage('avis',this)">Avis &amp; Aide</button><button onclick="showPage('connexion',this)">Connexion</button><button class="btn-inscrire" onclick="allerInscrire(this)">S'inscrire</button><button id="btnAdminNav" onclick="showPage('admin',this)">🔒 Admin</button></div>
+<div class="nav"><button class="active" onclick="showPage('accueil',this)">Accueil</button><button onclick="showPage('generateur',this)">Créer mon CV</button><button onclick="showPage('avis',this)">Avis &amp; Aide</button><button onclick="allerConnecter(this)">Connexion</button><button class="btn-inscrire" onclick="allerInscrire(this)">S'inscrire</button><button id="btnAdminNav" onclick="showPage('admin',this)">🔒 Admin</button></div>
 <div id="userProfile"><img id="userPhotoTop" src=""><div><b id="userNameTop" style="font-size:13px"></b><br><span style="font-size:11px;opacity:.85">Mon compte</span></div></div>
 <button id="btnLogoutClient" onclick="seDeconnecter()">🚪 Se déconnecter</button>
 <span id="saveStatus" class="badge" style="display:none">✓ Sauvegardé</span>
@@ -247,18 +247,17 @@ input,textarea,select{font-size:16px}
 </div>
 </div>
 <div id="page-connexion" class="page">
-<div class="card auth-box"><div class="section-title">CONNEXION / INSCRIPTION</div>
+<div class="card auth-box"><div class="section-title" id="authTitle">CONNEXION</div>
+<div style="display:flex;gap:8px;margin-bottom:14px"><button id="tabLogin" class="btn-all" onclick="setAuthMode('login')">Connexion</button><button id="tabRegister" class="btn-clear" onclick="setAuthMode('register')">Inscription</button></div>
 <div id="authLogged" style="display:none;text-align:center"><img id="authPhotoView" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #fbbf24"><p><b id="authNameView"></b></p><button class="btn-clear" onclick="seDeconnecter()">🚪 Se déconnecter</button><button class="btn-all" onclick="showPage('generateur',document.querySelectorAll('.nav button')[1])">📄 Aller à Créer mon CV</button></div>
 <div id="authForm">
-<div class="photo-upload" id="photoUploadBox" onclick="document.getElementById('authPhoto').click()"><img id="authPhotoPreview"><span id="photoUploadTxt">📸<br>Ta photo<br><small>clique ici</small></span></div>
+<div id="authRegisterFields"><div class="photo-upload" id="photoUploadBox" onclick="document.getElementById('authPhoto').click()"><img id="authPhotoPreview"><span id="photoUploadTxt">📸<br>Ta photo<br><small>clique ici</small></span></div>
 <input type="file" id="authPhoto" accept="image/*" style="display:none">
-<input id="authNom" placeholder="Ton prénom et nom (Ex: Grâce Mboumba)">
+<input id="authNom" placeholder="Ton prénom et nom (Ex: Grâce Mboumba)"></div>
 <input id="authEmail" placeholder="Ton email"><input id="authPass" type="password" placeholder="Mot de passe">
-<button class="btn-all" onclick="creerCompte()">CRÉER MON COMPTE</button>
-<button class="btn-clear" onclick="seConnecter()">J'AI DÉJÀ UN COMPTE, ME CONNECTER</button>
+<button class="btn-all" id="btnAuthMain" onclick="seConnecter()">SE CONNECTER</button>
 <p id="authMsg" style="font-weight:700;font-size:13px"></p></div></div>
 </div>
-<div id="page-admin" class="page">
 <div class="card"><div class="section-title">ESPACE ADMIN - STATISTIQUES</div>
 <input id="adminCode" type="password" placeholder="Code admin">
 <button class="btn-all" onclick="ouvrirAdmin()">VOIR LES STATISTIQUES</button>
