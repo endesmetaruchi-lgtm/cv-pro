@@ -12,7 +12,28 @@
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Montserrat:wght@400;600;800&family=Poppins:wght@400;600;800&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-<style>
+  <style>
+    /* WHATSAPP CV PRO - VERT JAUNE BLANC */
+.chat-wrap{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.chat-head{background:#075E54;color:#fff;padding:15px;display:flex;align-items:center;gap:12px}
+.chat-head .avatar{width:45px;height:45px;background:#FFC107;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+.chat-body{background:#ECE5DD;height:380px;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px}
+.date-pill{background:#fff;padding:6px 12px;border-radius:12px;width:fit-content;margin:0 auto;font-size:12px;color:#075E54;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.bulle{background:#fff;color:#111;padding:10px 12px;border-radius:12px;max-width:82%;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.bulle.moi{background:#FFC107;align-self:flex-end;border-bottom-right-radius:0}
+.bulle b{color:#075E54;font-size:13px}
+.bulle .heure{font-size:10px;color:#888;text-align:right;margin-top:4px}
+.bulle .actions{display:flex;gap:12px;margin-top:6px;font-size:12px}
+.bulle .actions button{background:none;border:none;cursor:pointer;color:#075E54;font-weight:700}
+.typing{background:#fff;color:#666;padding:10px 14px;border-radius:12px;width:fit-content;font-size:13px}
+.typing i{color:#FFC107;letter-spacing:2px}
+.emoji-bar{display:flex;gap:15px;justify-content:center;padding:10px;background:#fff;font-size:26px}
+.emoji-bar button{background:none;border:none;cursor:pointer}
+.chat-input{display:flex;gap:8px;padding:10px;background:#F0F0F0;align-items:center}
+.chat-input .plus{width:42px;height:42px;border-radius:50%;background:#fff;border:none;font-size:22px;color:#075E54;cursor:pointer}
+.chat-input input{flex:1;padding:12px 15px;border-radius:20px;border:none;outline:none;background:#fff}
+.chat-input .send{background:#FFC107;border:none;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer;color:#075E54}
+.pin{background:#FFF8E1;border-left:4px solid #FFC107;padding:10px;font-size:13px;color:#333}
 *{box-sizing:border-box}html,body{width:100%;max-width:100%;overflow-x:hidden}body{margin:0;background:#f1f5f9;font-family:'Inter',sans-serif;color:#1e293b}
 button{transition:.2s}button:hover{animation:clignote .5s infinite alternate}
 @keyframes clignote{from{filter:brightness(1);transform:scale(1)}to{filter:brightness(1.3);transform:scale(1.03)}}
