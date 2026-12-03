@@ -254,18 +254,26 @@ input,textarea,select{font-size:16px}
 <div class="card preview-card"><h3 style="margin:0 0 12px;font-size:14px" id="previewTitle">Aperçu Live - Modèle 1</h3><div class="preview-box" id="preview"></div></div>
 </div></div>
 <div id="page-avis" class="page">
-  <div class="pub-zone">[ PUB MONETAG 2 ]</div>
-<div class="card"><div class="section-title">💬 AVIS &amp; AIDE - MESSAGERIE</div>
-<p style="font-size:13px">Un souci ? Ton CV n'est pas arrivé alors que tu as payé ? Écris ici, on te répond sur WhatsApp direct 😊</p>
-<button class="btn-all" style="background:#25D366" onclick="window.open('https://wa.me/24165663721?text=Bonjour%2C%20j%27ai%20pay%C3%A9%201000F%20mais%20mon%20CV%20n%27est%20pas%20arriv%C3%A9%20%F0%9F%98%A1','_blank')">😡 MON CV N'EST PAS ARRIVÉ</button>
-<button class="btn-all" style="background:#0f766e" onclick="window.open('https://wa.me/24165663721?text=Bonjour%2C%20j%27ai%20besoin%20d%27aide%20pour%20mon%20CV','_blank')">💬 BESOIN D'AIDE</button>
-<div class="section-title" style="background:#f59e0b">⭐ LAISSE TON AVIS</div>
-<input id="avisNom" placeholder="Ton prénom + ville (Ex: Grâce, Libreville)">
-<div class="stars" id="starsBox" onclick="setStars(event)">☆☆☆☆☆ <span style="font-size:12px;color:#64748b">clique pour noter</span></div>
-<textarea id="avisTxt" placeholder="Ton avis... 😊" style="height:70px"></textarea>
-<button class="btn-all" onclick="posterAvis()">POSTER MON AVIS</button>
-<div id="avisList" style="margin-top:14px"></div>
-</div>
+  <div class="chat-wrap">
+    <div class="chat-head">
+      <button onclick="showPage('accueil')" style="background:none;border:none;color:#fff;font-size:22px">←</button>
+      <div class="avatar">👥</div>
+      <div style="flex:1"><b style="font-size:18px">Communauté CV Pro</b><br><span style="color:#FFC107;font-size:12px">● <span id="nbEnLigne">12</span> en ligne</span></div>
+      <span>🔍 📞 ⋮</span>
+    </div>
+    <div class="pin">📌 <b>Admin :</b> Bienvenue ! Échangez vos conseils CV, restons bienveillants 🙏</div>
+    <div class="chat-body" id="chatBody"></div>
+    <div id="typingZone" style="background:#ECE5DD;padding:0 15px"></div>
+    <div class="emoji-bar">
+      <button onclick="ajouterEmoji('😂')">😂</button><button onclick="ajouterEmoji('❤️')">❤️</button><button onclick="ajouterEmoji('🙏')">🙏</button><button onclick="ajouterEmoji('🔥')">🔥</button>
+    </div>
+    <div id="replyZone" style="background:#FFF3CD;padding:8px 12px;font-size:12px;display:none"></div>
+    <div class="chat-input">
+      <button class="plus" onclick="ajouterEmoji('📎')">+</button>
+      <input id="chatInput" placeholder="Écrivez un message..." onkeyup="if(event.key==='Enter')envoyerMessage()" oninput="montrerTyping()">
+      <button class="send" onclick="envoyerMessage()">➤</button>
+    </div>
+  </div>
 </div>
 <div id="page-connexion" class="page">
 <div class="card auth-box"><div class="section-title" id="authTitle">CONNEXION</div>
