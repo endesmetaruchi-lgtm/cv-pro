@@ -505,6 +505,25 @@ window.addEventListener('load', async ()=>{
   }
 });
 </script>
+ <script> let reponseA=null;
+function getNomChat(){let n=localStorage.getItem('cv_pseudo'); if(!n){n=prompt('Ton pseudo pour la communauté ?'); if(!n)n='Anonyme'; localStorage.setItem('cv_pseudo',n);} return n;}
+function afficherChat(){
+  const msgs=JSON.parse(localStorage.getItem('cv_chat')||'[]');
+  const box=document.getElementById('chatBody'); if(!box)return;
+  const moi=getNomChat();
+  let html=`<div class="date-pill">Aujourd'hui</div>`;
+  if(msgs.length===0){box.innerHTML=html+`<div class="bulle"><b>Admin CV Pro</b><p>Bonjour à tous 👋 Quelqu'un a des conseils pour optimiser son CV ?</p><div class="heure">09:42</div></div>`; return;}
+  html+=msgs.map((m,i)=>`<div class="bulle ${m.nom===moi?'moi':''}">${m.rep?`<div style="background:#eee;padding:5px;border-radius:8px;font-size:11px;margin-bottom:5px">↩ ${m.rep}</div>`:''}<b>${m.nom}</b><p style="margin:4px 0">${m.texte}</p><div class="actions"><button onclick="aimerMessage(${i})">❤️ ${m.likes||0}</button><button onclick="preparerReponse(${i})">↩ Répondre</button></div><div class="heure">${m.heure} ${m.nom===moi?'✓✓':''}</div></div>`).join('');
+  box.innerHTML=html; box.scrollTop=box.scrollHeight;
+}
+function envoyerMessage(){const inp=document.getElementById('chatInput'); const txt=inp.value.trim(); if(!txt)return; const msgs=JSON.parse(localStorage.getItem('cv_chat')||'[]'); msgs.push({nom:getNomChat(),texte:txt,heure:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),likes:0,rep:reponseA}); localStorage.setItem('cv_chat',JSON.stringify(msgs)); inp.value=''; reponseA=null; document.getElementById('replyZone').style.display='none'; afficherChat();}
+function ajouterEmoji(e){document.getElementById('chatInput').value+=e; document.getElementById('chatInput').focus();}
+function aimerMessage(i){const m=JSON.parse(localStorage.getItem('cv_chat')||'[]'); m[i].likes=(m[i].likes||0)+1; localStorage.setItem('cv_chat',JSON.stringify(m)); afficherChat();}
+function preparerReponse(i){const m=JSON.parse(localStorage.getItem('cv_chat')||'[]'); reponseA=m[i].nom+': '+m[i].texte.slice(0,30); const z=document.getElementById('replyZone'); z.style.display='block'; z.innerHTML='↩ Réponse à '+reponseA;}
+function montrerTyping(){const z=document.getElementById('typingZone'); z.innerHTML=`<div class="typing">${getNomChat()} est en train d'écrire<br><i>●●●</i></div>`; clearTimeout(window._tt); window._tt=setTimeout(()=>z.innerHTML='',1500);}
+afficherChat();
+setInterval(()=>{const el=document.getElementById('nbEnLigne'); if(el) el.textContent=8+Math.floor(Math.random()*10)},4000);
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 window.supabaseClient = window.supabase.createClient("https://ddphceczftsgudgeuraq.supabase.co", "sb_publishable_dIsSKntgmV8Si35geoEemA_SGQZXFi4");
