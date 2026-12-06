@@ -618,8 +618,9 @@ async function afficherChat(){
   box.innerHTML=html; box.scrollTop=box.scrollHeight;
 }
 async function envoyerMessage(){
-  const inp=document.getElementById('chatInput'); const txt=inp.value.trim(); if(!txt)return;
-  await window.supabaseClient.from('messages').insert([{nom:getNomChat(), texte:txt, likes:0, rep:reponseA||null}]);
+  const const {error}=await window.supabaseClient.from('messages').insert([{nom:getNomChat(), texte:txt, likes:0}]);
+if(error){alert('ERREUR: '+error.message); return;}inp=document.getElementById('chatInput'); const txt=inp.value.trim(); if(!txt)return;
+ 
   inp.value=''; reponseA=null; document.getElementById('replyZone').style.display='none'; afficherChat();
 }
 async function aimerMessage(i){
