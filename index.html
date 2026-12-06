@@ -621,7 +621,7 @@ async function envoyerMessage(){
   const inp=document.getElementById('chatInput');
   const txt=inp.value.trim();
   if(!txt) return;
-  const {error}=await window.supabaseClient.from('messages').insert([{nom:getNomChat(), texte:txt, likes:0}]);
+  const {error}=await window.supabaseClient.from('messages').insert({nom:getNomChat(), texte:txt, likes:0, rep:reponseA});
   if(error){alert('ERREUR: '+error.message); return;}
   inp.value=''; reponseA=null; document.getElementById('replyZone').style.display='none'; afficherChat();
 }
