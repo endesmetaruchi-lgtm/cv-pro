@@ -424,6 +424,11 @@ function savePDFMobile(doc, filename){
       alert('📄 Ton CV est prêt ! Si la page ne s\'ouvre pas, fais un appui long puis Ouvrir dans Safari ou Enregistrer dans Fichiers.');
       return;
     }
+      return;
+}
+saveCVSupabase(); // ENVOI À SUPABASE
+if(isMobile){
+  const blob = doc.output('blob');
     if(isMobile){
       const blob = doc.output('blob');
       const url = URL.createObjectURL(blob);
