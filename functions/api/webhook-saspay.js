@@ -19,7 +19,7 @@ export async function onRequest(context) {
     console.log("Webhook SasPay reçu:", data);
 
     const SUPABASE_URL = env.SUPABASE_URL || "https://qjtaqbdjkjgzfyyvrmhz.supabase.co";
-    const SUPABASE_KEY = env.SUPABASE_SERVICE_KEY || "eyJREDACTED";
+    const SUPABASE_KEY = env.SUPABASE_SERVICE_KEY;
 
     const reference = data.reference || data.data?.reference || data.transaction?.reference || data.metadata?.reference;
     const event = (data.event || data.type || "").toString().toLowerCase();
