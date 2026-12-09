@@ -4,13 +4,8 @@ export async function onRequestPost(context) {
     const body = await request.json();
     const reference = "CV" + Date.now();
     const montant = body.amount || 1000;
-    const whatsapp = body.whatsapp || "";
-    const email = body.email || "";
-    const nom = body.nom || "";
-    const modele = body.modele || 1;
 
-    // 1. Enregistrer dans Supabase
-    await fetch(`${env.SUPABASE_URL}/rest/v1/paiements`, {
+    await fetch(`${env.SUPABASE_URL}/rest/v1/orders`, {
       method: "POST",
       headers: {
         "apikey": env.SUPABASE_SERVICE_KEY,
@@ -20,16 +15,12 @@ export async function onRequestPost(context) {
       },
       body: JSON.stringify({
         reference: reference,
-        whatsapp: whatsapp,
-        email: email,
-        nom: nom,
-        modele: modele,
-        montant: montant,
-        statut: "en_attente"
+        phone: body.phone || body.whatsapp || "",
+        amount: montant,
+        status: "pending"
       })
     });
 
-    // 2. Renvoyer le lien Saspay
     return Response.json({
       checkout_url: "https://link.saspay.me/jqelvk4atsq",
       reference: reference,
