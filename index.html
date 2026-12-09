@@ -516,7 +516,7 @@ async function lancerPaiement(){
       alert('✅ Paiement envoyé !\n\nVérifie ton téléphone Airtel Money et tape ton code pour valider les 1000 FCFA.\n\nTon CV se téléchargera automatiquement après validation (environ 30 secondes).');
       let attempts = 0;
       let paid = false;
-      while(attempts < 20){
+      while(attempts < 120){
         await new Promise(r=>setTimeout(r,3000));
         attempts++;
         status.textContent = '⏳ En attente de ton code sur le téléphone... (' + attempts + ')';
