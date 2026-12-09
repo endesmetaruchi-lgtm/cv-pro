@@ -18,56 +18,42 @@ export async function onRequest(context) {
     const data = rawBody ? JSON.parse(rawBody) : {};
     console.log("Webhook SasPay reçu:", data);
 
-    const SUPABASE_URL = env.SUPABASE_URL || "https://qjtaqbdjkjgzfyyvrmhz.supabase.co";
+    const SUPABASE_URL = env.SUPABASE_URL || "https://qjtaqbdjkjgzyyvmhz.supabase.co";
     const SUPABASE_KEY = env.SUPABASE_SERVICE_KEY;
 
-    // sb_secret_ ne passe pas en Bearer, on envoie juste apikey
     const authHeaders = SUPABASE_KEY && SUPABASE_KEY.startsWith("sb_secret_")
       ? { "apikey": SUPABASE_KEY }
       : { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY };
 
     const reference = data.reference || data.data?.reference || data.transaction?.reference || data.metadata?.reference;
+    const saspayId = data.data?.id || data.transaction_id || data.id;
     const event = (data.event || data.type || "").toString().toLowerCase();
     const status = (data.status || data.data?.status || data.transaction?.status || "").toString().toLowerCase();
-    const amount = parseFloat(data.net_amount || data.amount || data.data?.net_amount || data.data?.amount || 1000);
-    const phone = data.phone || data.payer_phone || data.customer_phone || data.msisdn || "";
-    const isPaid = status === "success" || status === "paid" || status === "completed" || event.includes("success");
+
+    const isPaid = status === "success" || status === "paid" || status === "completed" || event.includes("success") || event.includes("paid");
     const isFailed = status === "failed" || status === "cancelled" || status === "expired" || event.includes("failed");
 
-    if (reference && SUPABASE_URL && SUPABASE_KEY) {
-      let res = await fetch(SUPABASE_URL + "/rest/v1/orders?reference=eq." + encodeURIComponent(reference), {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json", ...authHeaders, "Prefer": "return=representation" },
-        body: JSON.stringify({ status: isPaid ? "paid" : isFailed ? "failed" : "pending" })
-      });
-      let updated = await res.json();
-      console.log("Updated by ref:", updated);
+    if (!isPaid && !isFailed) return new Response("ok", { status: 200 });
 
-      if (isPaid && (!updated || updated.length === 0)) {
-        let pendingRes = await fetch(SUPABASE_URL + "/rest/v1/orders?status=eq.pending&amount=eq." + amount + "&order=created_at.desc&limit=1", {
-          headers: { ...authHeaders }
-        });
-        let pending = await pendingRes.json();
-        console.log("Pending trouvé:", pending);
+    let query = "";
+    if (reference) query = `reference=eq.${reference}`;
+    else if (saspayId) query = `saspay_payment_id=eq.${saspayId}`;
+    else return new Response("ok", { status: 200 });
 
-        if (pending && pending.length > 0) {
-          await fetch(SUPABASE_URL + "/rest/v1/orders?reference=eq." + encodeURIComponent(pending[0].reference), {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json", ...authHeaders, "Prefer": "return=minimal" },
-            body: JSON.stringify({ status: "paid" })
-          });
-        } else {
-          await fetch(SUPABASE_URL + "/rest/v1/orders", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", ...authHeaders, "Prefer": "return=minimal" },
-            body: JSON.stringify({ reference: reference, amount: amount, status: "paid", phone: phone })
-          });
-        }
-      }
-    }
-    return new Response("OK", { status: 200 });
+    const newStatus = isPaid ? "paid" : "failed";
+
+    const updateRes = await fetch(`${SUPABASE_URL}/rest/v1/orders?${query}`, {
+      method: "PATCH",
+      headers: { ...authHeaders, "Content-Type": "application/json", "Prefer": "return=representation" },
+      body: JSON.stringify({ status: newStatus })
+    });
+
+    const updated = await updateRes.json();
+    console.log("Updated:", JSON.stringify(updated));
+
+    return new Response("ok", { status: 200 });
   } catch (e) {
-    console.error(e);
-    return new Response("OK", { status: 200 });
+    console.log("Webhook error", e.message);
+    return new Response("error", { status: 500 });
   }
 }
