@@ -3,7 +3,7 @@ export async function onRequestPost(context) {
   try {
     const { email, amount, reference, phone, fullName } = await request.json();
 
-    const SUPABASE_URL = env.SUPABASE_URL || "https://qjtaqbdjkjgzyyvmhz.supabase.co";
+    const SUPABASE_URL = env.SUPABASE_URL || "https://ddphceczftsgudgeuraq.supabase.co";
     const SUPABASE_KEY = env.SUPABASE_SERVICE_KEY;
 
     const authHeaders = SUPABASE_KEY && SUPABASE_KEY.startsWith("sb_secret_")
