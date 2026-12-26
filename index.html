@@ -274,7 +274,7 @@ input,textarea,select{font-size:16px}
 <div class="label-row"><label class="label">Qualités</label><div class="actions"><button class="btn-ex" onclick="copierUn('qualites')">Exemple</button><button class="btn-del" onclick="effacerUn('qualites')">🗑️</button></div></div><input id="qualites">
 <div class="label-row"><label class="label">Motivation</label><div class="actions"><button class="btn-ex" onclick="copierUn('motiv')">Exemple</button><button class="btn-del" onclick="effacerUn('motiv')">🗑️</button></div></div><textarea id="motiv" style="height:60px"></textarea>
 <button class="btn-clear" onclick="effacerExemple()">🗑️ TOUT EFFACER DANS CE MODÈLE</button></div>
-<button class="btn-pay" onclick="lancerPaiement()"><i class="fa-solid fa-lock"></i> PAYER 1000F ET TÉLÉCHARGER LE PDF<small>Airtel Money • Moov Money • Visa - via SasPay</small></button>
+
 <div id="payStatus" style="text-align:center;font-weight:800;margin-top:8px"></div>
 <button onclick=" clicGratuit()" style="width:100%;margin-top:10px;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;border:none;padding:16px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 6px 20px rgba(22,163,74,.35)">🎁 TÉLÉCHARGER MON CV GRATUIT</button>
 <p style="text-align:center;font-size:12px;color:#16a34a;font-weight:700;margin-top:6px">Offre limitée - Sans payer - PDF immédiat</p>
@@ -467,20 +467,38 @@ function demanderCoordonnees(){
 function clicGratuit(){
   if(!valider()){alert('⚠️ Remplis d\'abord ton nom, ton poste, ton téléphone et ton email en rouge');return;}
   saveAuto();
-  const tel = ($('tel').value||'').replace(/\s/g,'');
-  const key = 'cv_free_' + tel;
-  if(localStorage.getItem(key) === '1'){
-    alert('🎁 Tu as déjà utilisé ton CV gratuit avec ce numéro ' + tel + '.\n\nMerci d\'avoir testé ! Si tu es content du résultat, débloque tous les modèles pour 1000F avec le bouton noir PAYER.');
-    $('payStatus').textContent = '✅ Offre gratuite utilisée pour ' + tel + ' - Passe au paiement 1000F pour un nouveau CV';
-    $('payStatus').style.color = '#f59e0b';
-    return;
-  }
-  $('payStatus').textContent = '🎉 Offre gratuite activée pour ' + tel + ' ! Téléchargement...';
-  $('payStatus').style.color = '#16a34a';
-  genererPDF();
-  localStorage.setItem(key, '1');
+  ouvrirFenetrePub();
 }
-// ===== V6 SASPAY SOFT PAY PUSH TELEPHONE =====
+function ouvrirFenetrePub(){
+  const fond=document.getElementById('pubFond');
+  const barre=document.getElementById('pubBarre');
+  const texte=document.getElementById('pubTexte');
+  const btn=document.getElementById('pubBtn');
+  fond.style.display='flex';
+  btn.disabled=true;
+  btn.textContent='⏳ Patiente...';
+  btn.style.background='#9ca3af';
+  let reste=15;
+  barre.style.width='0%';
+  texte.textContent='Ton CV est prêt ! Téléchargement gratuit dans '+reste+' secondes...';
+  const minuteur=setInterval(()=>{
+    reste--;
+    barre.style.width=((15-reste)/15*100)+'%';
+    if(reste>0){
+      texte.textContent='Ton CV est prêt ! Téléchargement gratuit dans '+reste+' secondes...';
+    }else{
+      clearInterval(minuteur);
+      texte.textContent='✅ C\'est prêt ! Clique pour télécharger ton CV.';
+      btn.disabled=false;
+      btn.textContent='📄 TÉLÉCHARGER MON CV';
+      btn.style.background='#16a34a';
+    }
+  },1000);
+}
+function fermerFenetrePub(){
+  document.getElementById('pubFond').style.display='none';
+  genererPDF();
+}
 async function lancerPaiement(){
   if(!valider()){alert('⚠️ Corrige les erreurs en rouge');return;}
   saveAuto();
@@ -656,6 +674,17 @@ function resetCurrentModel(){
   alert('Modèle ' + currentModel + ' réinitialisé avec succès');
 }
 </script>
-
+<div id="pubFond" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99999;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:16px;padding:28px;max-width:380px;width:100%;text-align:center">
+    <div style="font-size:44px">🎁</div>
+    <h3 style="margin:8px 0">CV 100% Gratuit</h3>
+    <p id="pubTexte" style="font-weight:700;color:#374151"></p>
+    <div style="background:#e5e7eb;border-radius:99px;height:14px;overflow:hidden;margin:16px 0">
+      <div id="pubBarre" style="height:100%;width:0%;background:#16a34a;transition:width 1s linear"></div>
+    </div>
+    <p style="font-size:12px;color:#6b7280">La publicité affichée permet de garder ce service gratuit pour tous.</p>
+    <button id="pubBtn" onclick="fermerFenetrePub()" disabled style="width:100%;padding:16px;border:none;border-radius:12px;color:#fff;font-weight:900;font-size:16px;background:#9ca3af;cursor:pointer">⏳ Patiente...</button>
+  </div>
+</div>
 </body>
 </html>
