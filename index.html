@@ -227,7 +227,10 @@ input,textarea,select{font-size:16px}
 <div class="mini-step"><b>4</b>Télécharge ton PDF</div>
 </div></div>
 </div>
-<div class="pub-zone">[ PUB MONETAG 1 ]</div>
+<a href="https://uplcm.com/4/12572905" target="_blank" rel="sponsored noopener" style="display:block;background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#1c1917;text-align:center;padding:16px;border-radius:12px;font-weight:900;text-decoration:none;margin:12px 0">
+💼 VOIR LES OFFRES D'EMPLOI DU MOMENT →
+<br><span style="font-size:11px;font-weight:600">Publicité partenaire</span>
+</a>
 <p class="seo-text">CV Gabon vous aide à créer un CV professionnel en ligne à Libreville, Port-Gentil, Oyem, Franceville, Moanda et partout au Gabon. Idéal pour étudiants, jeunes diplômés, demandeurs d'emploi.</p>
 </div><div id="page-generateur" class="page">
 <button class="exemple-toggle" onclick="document.getElementById('exempleBox').classList.toggle('open')">👀 VOIR L'EXEMPLE CV PRO COMPLET</button>
@@ -278,9 +281,15 @@ input,textarea,select{font-size:16px}
 
 <div id="payStatus" style="text-align:center;font-weight:800;margin-top:8px"></div>
 <button onclick=" clicGratuit()" style="width:100%;margin-top:10px;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;border:none;padding:16px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 6px 20px rgba(22,163,74,.35)">🎁 TÉLÉCHARGER MON CV GRATUIT</button>
-<p style="text-align:center;font-size:12px;color:#16a34a;font-weight:700;margin-top:6px">Offre limitée - Sans payer - PDF immédiat</p>
+<p style="text-align:center;font-size:12px;color:#555;font-weight:700;margin-top:8px;line-height:1.5">
+⚠️ Une page de publicité va s'ouvrir.<br>
+Fermez-la et revenez ici, votre CV sera prêt en 6 secondes.
+</p>
 </div>
-<div class="pub-zone">[ PUB MONETAG 3 ]</div>
+<a href="https://uplcm.com/4/12572905" target="_blank" rel="sponsored noopener" style="display:block;background:#ecfdf5;border:2px solid #16a34a;color:#065f46;text-align:center;padding:16px;border-radius:12px;font-weight:900;text-decoration:none;margin:12px 0">
+📄 VOIR UN EXEMPLE DE LETTRE DE MOTIVATION →
+<br><span style="font-size:11px;font-weight:600">Publicité partenaire</span>
+</a>
 <div class="card preview-card"><h3 style="margin:0 0 12px;font-size:14px" id="previewTitle">Aperçu Live - Modèle 1</h3><div class="preview-box" id="preview"></div></div>
 <button class="btn-reset-pro" onclick="resetCurrentModel()">↺ Réinitialiser le modèle</button>
 </div></div>
@@ -480,12 +489,12 @@ function ouvrirFenetrePub(){
   btn.disabled=true;
   btn.textContent='⏳ Patiente...';
   btn.style.background='#9ca3af';
-  let reste=15;
+  let reste=7;
   barre.style.width='0%';
   texte.textContent='Ton CV est prêt ! Téléchargement gratuit dans '+reste+' secondes...';
   const minuteur=setInterval(()=>{
     reste--;
-    barre.style.width=((15-reste)/15*100)+'%';
+    barre.style.width=((6-reste)/7*100)+'%';
     if(reste>0){
       texte.textContent='Ton CV est prêt ! Téléchargement gratuit dans '+reste+' secondes...';
     }else{
